@@ -2,7 +2,7 @@ function RatingAndProcess({ rating, process }) {
   return (
     <>
       {/* How It Works Section */}
-      <div className="py-12 bg-gray-50">
+      <div className="py-12 bg-lime-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="lg:text-center">
             <h2 className="text-base text-indigo-600 font-semibold tracking-wide uppercase">Process</h2>
@@ -48,7 +48,7 @@ function RatingAndProcess({ rating, process }) {
       </div>
 
       {/* Testimonials Section */}
-      <div className="py-12 bg-white">
+      <div className="py-12 bg-cyan-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="lg:text-center">
             <h2 className="text-base text-indigo-600 font-semibold tracking-wide uppercase">Testimonials</h2>

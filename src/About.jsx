@@ -4,19 +4,19 @@ const About = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <div className="bg-white py-16 px-4 sm:px-6 lg:px-8">
+      <div className="bg-cyan-50 py-10 px-4 sm:px-6 lg:px-6">
         <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl md:text-6xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl md:text-5xl">
             Your Trusted <span className="text-blue-600">Home Maintenance</span> Partner
           </h1>
-          <p className="mt-3 max-w-md mx-auto text-base text-gray-500 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">
+          <p className="mt-3 max-w-md mx-auto text-base text-gray-700 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">
             Professional, reliable, and affordable solutions to keep your home in perfect condition.
           </p>
         </div>
       </div>
 
       {/* Why Choose Us Section */}
-      <div className="py-12 bg-blue-50">
+      <div className="py-12 bg-lime-400">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
           <div className="lg:text-center">
             <h1 className="text-base text-blue-800 font-semibold tracking-wide uppercase">
@@ -35,7 +35,7 @@ const About = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h3 className="mt-5 text-lg font-medium text-gray-900">Licensed Professionals</h3>
+              <p className="mt-5 text-lg font-bold text-3xl text-gray-900">Licensed Professionals</p>
               <p className="mt-2 text-sm text-gray-600">
                 All our technicians are certified and highly trained.
               </p>
@@ -48,7 +48,7 @@ const About = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <h3 className="mt-5 text-lg font-medium text-gray-900">Same-Day Service</h3>
+              <h3 className="mt-5 text-lg font-bold text-gray-900">Same-Day Service</h3>
               <p className="mt-2 text-sm text-gray-600">
                 Fast response times with flexible scheduling options.
               </p>
@@ -61,7 +61,7 @@ const About = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                 </svg>
               </div>
-              <h3 className="mt-5 text-lg font-medium text-gray-900">Affordable Pricing</h3>
+              <h3 className="mt-5 text-lg font-bold text-gray-900">Affordable Pricing</h3>
               <p className="mt-2 text-sm text-gray-600">
                 Transparent pricing with no hidden fees.
               </p>
@@ -74,7 +74,7 @@ const About = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
               </div>
-              <h3 className="mt-5 text-lg font-medium text-gray-900">100% Satisfaction</h3>
+              <h3 className="mt-5 text-lg font-bold text-gray-900">100% Satisfaction</h3>
               <p className="mt-2 text-sm text-gray-600">
                 Guaranteed service—your satisfaction is our priority.
               </p>
@@ -84,12 +84,12 @@ const About = () => {
       </div>
 
       {/* Our Services Section */}
-      <div className="py-12 bg-white">
+      <div className="py-12 bg-cyan-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="lg:text-center">
-            <h2 className="text-base text-blue-600 font-semibold tracking-wide uppercase">
-              Our Services
-            </h2>
+            <h1 className="text-base text-blue-600 font-semibold tracking-wide uppercase">
+              Our Popular Services
+            </h1>
             <p className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
               Complete Home Maintenance Solutions
             </p>

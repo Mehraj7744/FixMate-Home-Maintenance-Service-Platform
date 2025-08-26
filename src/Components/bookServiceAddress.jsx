@@ -86,7 +86,7 @@ function Register() {
     return (
         <div className="flex items-center justify-center min-h-screen bg-gray-100">
             <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
-                <h2 className="text-2xl font-bold mb-6 text-center">Register</h2>
+                <h2 className="text-2xl font-bold mb-6 text-center">Address</h2>
                 <form onSubmit={handleSubmit}>
                     {/* Existing fields (firstName, lastName, email, password, phoneNumber) */}
                     {/* ... */}

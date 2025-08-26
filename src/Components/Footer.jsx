@@ -8,9 +8,9 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Logo and Description */}
           <div className="col-span-1">
-            <Link to="/" className="flex items-center mb-4">
-              <i className="fas fa-tools text-blue-400 text-2xl mr-2"></i>
-              <span className="font-bold text-xl">FixMate</span>
+            <Link to="/" className="flex items-center no-underline mb-4">
+              <i className="fas fa-tools text-blue-400 no-underline text-2xl mr-2"></i>
+              <span className="font-bold text-xl ">FixMate</span>
             </Link>
             <p className="text-gray-400 mb-4">
               Your trusted partner for all repair and maintenance services.

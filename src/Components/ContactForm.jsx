@@ -1,179 +1,188 @@
+import { PhoneIcon, LocationMarkerIcon, InformationCircleIcon } from '@heroicons/react/solid';
 import React, { useState } from "react";
-import ReCAPTCHA from "react-google-recaptcha";
+import Swal from 'sweetalert2';
 
-const ContactForm = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    subject: "",
-    message: "",
-  });
+export default function Contact() {
+  const [result, setResult] = useState("");
+  const [errors, setErrors] = useState({});
 
-  const [captchaToken, setCaptchaToken] = useState("");
-  const [errorMessage, setErrorMessage] = useState("");
+  const validate = (name, email, message) => {
+    const newErrors = {};
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    // Validate form data
-    const { name, email, phone, subject, message } = formData;
-    if (!name || !email || !phone || !subject || !message || !captchaToken) {
-      setErrorMessage("Please fill all fields and verify reCAPTCHA.");
-      return;
+    // Name validation
+    if (!name.trim()) {
+      newErrors.name = "Name is required";
+    } else if (name.length > 30) {
+      newErrors.name = "Name cannot exceed 30 characters";
     }
 
-    // Prepare the data for submission
-    const formBody = new URLSearchParams({
-      ...formData,
-      access_key: "5f4480fd-3598-42bd-982b-e5a91fffebf9", // Keep this secret
-      "g-recaptcha-response": captchaToken,
-    });
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email.trim()) {
+      newErrors.email = "Email is required";
+    } else if (!emailRegex.test(email)) {
+      newErrors.email = "Invalid email format";
+    }
+
+    // Message validation
+    const wordCount = message.trim().split(/\s+/).length;
+    if (!message.trim()) {
+      newErrors.message = "Message is required";
+    } else if (wordCount > 150) {
+      newErrors.message = "Message should not exceed 150 words";
+    }
+
+    return newErrors;
+  };
+
+  // Clear errors after 5 seconds
+  React.useEffect(() => {
+    if (Object.keys(errors).length > 0) {
+      const timer = setTimeout(() => setErrors({}), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [errors]);
+
+  const onSubmit = async (event) => {
+    event.preventDefault();
+    setResult("");
+
+    const form = event.target;
+    const name = form.name.value;
+    const email = form.email.value;
+    const message = form.message.value;
+
+    const validationErrors = validate(name, email, message);
+    setErrors(validationErrors);
+    if (Object.keys(validationErrors).length > 0) return;
+
+    const formData = new FormData(form);
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const backendResponse = await fetch("http://localhost:8080/contact", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: formBody,
+        body: formData,
       });
 
-      if (response.ok) {
-        alert("Form submitted successfully!");
-        setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
-        setCaptchaToken("");
+      const backendData = await backendResponse.json();
+
+      if (backendData.success) {
+        const web3FormData = new FormData(form);
+        web3FormData.append("access_key", "5f4480fd-3598-42bd-982b-e5a91fffebf9");
+
+        const web3Response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: web3FormData,
+        });
+
+        const web3Data = await web3Response.json();
+
+        if (web3Data.success) {
+         Swal.fire({ icon: 'success', title: 'Success!', text: 'Message sent.' });
+        } else {
+          setResult(web3Data.message || "Error submitting to Web3Forms.");
+        }
       } else {
-        throw new Error("Network response was not ok.");
+        setResult(backendData.message || "Error submitting to your server.");
       }
+
+      form.reset();
     } catch (error) {
-      setErrorMessage("Failed to submit the form. Please try again.");
+      console.error("Submission error:", error);
+      setResult("An error occurred during submission.");
     }
   };
 
   return (
-    <div className="bg-white">
-      <section className="max-w-4xl mx-auto px-6 pt-12 text-center">
-        <h2 className="text-3xl font-extrabold mb-2">Contact Us</h2>
-        <p className="font-semibold mb-6">Any questions or remarks? Just write us a message!</p>
-        {errorMessage && <p className="text-red-500">{errorMessage}</p>}
-        <form className="flex flex-col gap-4 max-w-2xl mx-auto" onSubmit={handleSubmit}>
-          <input
-            type="text"
-            name="name"
-            placeholder="Enter Your Full Name"
-            className="flex-1 py-2 px-4 rounded bg-gray-200 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 transition"
-            value={formData.name}
-            onChange={handleChange}
-            required
-          />
-          <div className="flex flex-col sm:flex-row gap-4">
-            <input
-              type="email"
-              name="email"
-              placeholder="Enter a valid email address"
-              className="flex-1 py-2 px-4 rounded bg-gray-200 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 transition"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-            <input
-              type="tel"
-              name="phone"
-              placeholder="Enter your phone number"
-              className="flex-1 py-2 px-4 rounded bg-gray-200 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 transition"
-              value={formData.phone}
-              onChange={handleChange}
-              required
-            />
-          </div>
-          <input
-            type="text"
-            name="subject"
-            placeholder="Enter Subject"
-            className="flex-1 py-2 px-4 rounded bg-gray-200 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 transition"
-            value={formData.subject}
-            onChange={handleChange}
-            required
-          />
-          <textarea
-            name="message"
-            placeholder="Enter Message"
-            className="flex-1 py-3 px-4 rounded bg-gray-200 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 transition"
-            value={formData.message}
-            onChange={handleChange}
-            required
-          />
-          <ReCAPTCHA
-            sitekey="6LcrPWorAAAAABrzFS7R36ViQdEyYxhxIB6wmsQ0" // Update with your site key
-            onChange={setCaptchaToken}
-          />
-          <button
-            type="submit"
-            className="mt-6 w-full max-w-2l mx-auto py-3 bg-blue-600 hover:bg-purple-600 text-white font-semibold rounded-full tracking-widest transition"
-          >
-            SUBMIT
-          </button>
-        </form>
-      </section>
-
-      {/* Info Section */}
-      <section className="bg-gray-200 mt-16 pt-10 pb-12 px-6">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center sm:items-start space-y-10 sm:space-y-0">
-          {/* About Club */}
-          <div className="bg-white rounded-lg p-6 flex flex-col items-center sm:items-start sm:flex-1">
-            <div className="bg-blue-600 p-4 rounded-full mb-4">
-              <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v8l6-4-6-4z"></path>
-              </svg>
+    <div className="min-h-screen bg-gray-100 py-10 px-2">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 bg-cyan-100 rounded-lg shadow-lg p-8">
+        {/* Contact Info Section */}
+        <div className="flex flex-col gap-6 justify-center">
+          <h2 className="text-2xl font-bold text-blue-600 mb-4">Contact Information</h2>
+          <div className="flex items-start gap-4 bg-white rounded-lg shadow p-4">
+            <div className="bg-blue-600 p-3 rounded-full flex items-center justify-center">
+              <InformationCircleIcon className="w-7 h-7 text-white" />
             </div>
-            <h3 className="text-black font-semibold mb-1 uppercase text-center sm:text-left">ABOUT FIXMATE</h3>
-            <ul className="text-sm text-gray-700 leading-relaxed text-center sm:text-left">
-              <li>Home Maintenance</li>
-              <li>Home Services</li>
-            </ul>
-          </div>
-
-          {/* Phone (Landline) */}
-          <div className="bg-white rounded-lg p-6 flex flex-col items-center sm:items-start sm:flex-1">
-            <div className="bg-blue-600 p-4 rounded-full mb-4">
-              <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13 9l3 3m0 0l-3 3m3-3H6m12 0a9 9 0 01-10.8 8.9m6.7-9.6l3.5-3.5" ></path>
-              </svg>
+            <div>
+              <h3 className="text-black font-semibold uppercase mb-1">Email</h3>
+              <p className="text-gray-700 text-sm">fixmate313@gmail.com</p>
             </div>
-            <h3 className="text-black font-semibold mb-1 uppercase text-center sm:text-left">PHONE</h3>
-            <ul className="text-sm text-gray-700 leading-relaxed text-center sm:text-left">
-              <li>+91 8830 123 456</li>
-              <li>+91 8830 987 654</li>
-            </ul>
           </div>
-
-          {/* Our Office Location */}
-          <div className="bg-white rounded-lg p-6 flex flex-col items-center sm:items-start sm:flex-1">
-            <div className="bg-blue-600 p-4 rounded-full mb-4">
-              <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 11c1.5-3 7-3 7-7a7 7 0 10-14 0c0 4 5.5 4 7 7z"></path>
-                <circle cx="12" cy="11" r="2" fill="white" />
-              </svg>
+          <div className="flex items-start gap-4 bg-white rounded-lg shadow p-4">
+            <div className="bg-blue-600 p-3 rounded-full flex items-center justify-center">
+              <PhoneIcon className="w-7 h-7 text-white" />
             </div>
-            <h3 className="text-black font-semibold mb-1 uppercase text-center sm:text-left">OUR OFFICE LOCATION</h3>
-            <ul className="text-sm text-gray-700 leading-relaxed text-center sm:text-left">
-              <li>FixMate-Home Service Ltd.</li>
-              <li>Katraj, Pune, Maharashtra 411046</li>
-            </ul>
+            <div>
+              <h3 className="text-black font-semibold uppercase mb-1">Phone</h3>
+              <ul className="text-gray-700 text-sm">
+                <li>+91 8830 123 456</li>
+                <li>+91 8830 987 654</li>
+              </ul>
+            </div>
+          </div>
+          <div className="flex items-start gap-4 bg-white rounded-lg shadow p-4">
+            <div className="bg-blue-600 p-3 rounded-full flex items-center justify-center">
+              <LocationMarkerIcon className="w-7 h-7 text-white" />
+            </div>
+            <div>
+              <h3 className="text-black font-semibold uppercase mb-1">Office Location</h3>
+              <ul className="text-gray-700 text-sm">
+                <li>FixMate-Home Service Ltd.</li>
+                <li>Katraj, Pune, Maharashtra 411046</li>
+              </ul>
+            </div>
           </div>
         </div>
-      </section>
+        {/* Contact Form Section */}
+        <div className="flex flex-col justify-center">
+          <h1 className="text-3xl font-bold text-blue-600 mb-6 text-center md:text-left">Get in Touch</h1>
+          <form onSubmit={onSubmit} className="flex flex-col gap-2">
+            <label htmlFor="name" className="font-medium text-gray-700">
+              Name
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Enter Your Name"
+              className="p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            {errors.name && <span className="text-sm text-red-600">{errors.name}</span>}
 
-      {/* Bottom cyan bar */}
-      <div className="bg-cyan-500 h-12" />
+            <label htmlFor="email" className="font-medium text-gray-700">
+              Email
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter Your Email"
+              className="p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            {errors.email && <span className="text-sm text-red-600">{errors.email}</span>}
+
+            <label htmlFor="message" className="font-medium text-gray-700">
+              Message
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Write Your Message"
+              className="p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+              rows={5}
+            ></textarea>
+            {errors.message && <span className="text-sm text-red-600">{errors.message}</span>}
+
+            <button
+              type="submit"
+              className="py-2 px-4 mt-2 bg-green-600 text-white font-semibold rounded hover:bg-blue-700 transition"
+            >
+              Send Message
+            </button>
+          </form>
+          {result && <span className="mt-4 text-center text-green-600 block">{result}</span>}
+        </div>
+      </div>
     </div>
   );
-};
-
-export default ContactForm;
+}

@@ -117,31 +117,150 @@ const HelpPage = () => {
         answer: 'After each service, customers can rate their experience. We use this feedback to maintain quality standards.'
       }
     ],
-    // Additional categories with 5 questions each
     warranties: [
-      // Warranty questions...
+      {
+        id: 'war1',
+        question: 'Q. Do your services come with a warranty?',
+        answer: 'Yes, most services include a 30-day workmanship warranty. Specific parts may have manufacturer warranties.'
+      },
+      {
+        id: 'war2',
+        question: 'Q. How do I claim a warranty?',
+        answer: 'Contact our support team with your service details and we will assist you with the warranty claim process.'
+      },
+      {
+        id: 'war3',
+        question: 'Q. What is not covered under warranty?',
+        answer: 'Damage due to misuse, unauthorized repairs, or natural disasters is not covered under our warranty.'
+      },
+      {
+        id: 'war4',
+        question: 'Q. Can I extend my warranty?',
+        answer: 'Yes, extended warranty options are available for select services. Please ask our team for details.'
+      },
+      {
+        id: 'war5',
+        question: 'Q. Is the warranty transferable?',
+        answer: 'Warranties are generally non-transferable and apply only to the original customer and service address.'
+      }
     ],
     safety: [
-      // Safety questions...
+      {
+        id: 'safe1',
+        question: 'Q. What safety measures do your technicians follow?',
+        answer: 'Technicians follow strict safety protocols, wear protective gear, and adhere to all local safety regulations.'
+      },
+      {
+        id: 'safe2',
+        question: 'Q. Are background checks performed on technicians?',
+        answer: 'Yes, all technicians undergo thorough background checks before joining our team.'
+      },
+      {
+        id: 'safe3',
+        question: 'Q. How do you ensure COVID-19 safety?',
+        answer: 'We follow CDC guidelines, including mask-wearing, sanitization, and social distancing during service visits.'
+      },
+      {
+        id: 'safe4',
+        question: 'Q. Can I reschedule if I feel unwell?',
+        answer: 'Absolutely. Please contact us to reschedule your appointment at no extra charge if you are unwell.'
+      },
+      {
+        id: 'safe5',
+        question: 'Q. What should I do in case of an emergency?',
+        answer: 'Call our 24/7 emergency hotline or local emergency services if you are in immediate danger.'
+      }
     ],
     commercial: [
-      // Commercial service questions...
+      {
+        id: 'com1',
+        question: 'Q. Do you offer services for commercial properties?',
+        answer: 'Yes, we provide repair and maintenance services for offices, retail stores, and other commercial spaces.'
+      },
+      {
+        id: 'com2',
+        question: 'Q. Can I get a custom maintenance plan for my business?',
+        answer: 'Yes, we offer tailored maintenance plans to suit your business needs. Contact us for a consultation.'
+      },
+      {
+        id: 'com3',
+        question: 'Q. Are commercial services priced differently?',
+        answer: 'Commercial services may have different pricing based on scale and complexity. We provide detailed quotes.'
+      },
+      {
+        id: 'com4',
+        question: 'Q. Do you offer after-hours service for businesses?',
+        answer: 'Yes, after-hours and weekend appointments are available for commercial clients.'
+      },
+      {
+        id: 'com5',
+        question: 'Q. Can you handle large-scale projects?',
+        answer: 'Our team is equipped to manage projects of all sizes, from small repairs to large renovations.'
+      }
     ],
     subscriptions: [
-      // Maintenance plan questions...
+      {
+        id: 'sub1',
+        question: 'Q. What is a FixMate subscription?',
+        answer: 'A subscription provides regular maintenance visits, priority booking, and exclusive discounts.'
+      },
+      {
+        id: 'sub2',
+        question: 'Q. How do I sign up for a subscription?',
+        answer: 'You can subscribe through your account dashboard or by contacting our support team.'
+      },
+      {
+        id: 'sub3',
+        question: 'Q. Can I cancel my subscription anytime?',
+        answer: 'Yes, subscriptions can be canceled at any time with no penalty. Benefits end at the end of your billing cycle.'
+      },
+      {
+        id: 'sub4',
+        question: 'Q. What services are included in the subscription?',
+        answer: 'Subscriptions cover routine maintenance, seasonal checkups, and select repairs. See plan details for more.'
+      },
+      {
+        id: 'sub5',
+        question: 'Q. Are there family or business subscription plans?',
+        answer: 'Yes, we offer multi-property and business plans. Contact us for a custom quote.'
+      }
     ],
     cancellations: [
-      // Cancellation policy questions...
+      {
+        id: 'can1',
+        question: 'Q. How do I cancel a booking?',
+        answer: 'Log in to your account, go to "My Bookings", select the appointment, and click "Cancel".'
+      },
+      {
+        id: 'can2',
+        question: 'Q. Is there a cancellation fee?',
+        answer: 'Cancellations made at least 2 hours before the appointment are free. Late cancellations may incur a fee.'
+      },
+      {
+        id: 'can3',
+        question: 'Q. Can I reschedule instead of canceling?',
+        answer: 'Yes, you can reschedule your appointment from your account dashboard or by contacting support.'
+      },
+      {
+        id: 'can4',
+        question: 'Q. What happens if a technician cancels?',
+        answer: 'If we must cancel, we will notify you immediately and help you reschedule at your convenience.'
+      },
+      {
+        id: 'can5',
+        question: 'Q. How do I get a refund after cancellation?',
+        answer: 'Refunds are processed automatically for eligible cancellations and may take 3-5 business days.'
+      }
     ]
   };
 
   // Add more questions to reach 50+ (sample shows 25, would expand other categories similarly)
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-cyan-100 py-6 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="text-center md-12">
-          <h1 className="text-4xl font-extrabold text-gray-900 sm:text-5xl sm:tracking-tight lg:text-6xl">
+          <h1 className="text-3xl font-extrabold text-gray-900 sm:text-3xl sm:tracking-tight lg:text-4xl">
             <span className="text-blue-600">FixMate</span> Help Center
           </h1>
           <p className="mt-4 max-w-l mx-auto text-xl text-gray-600">
@@ -175,21 +294,21 @@ const HelpPage = () => {
           {/* FAQ Content */}
           <div className="flex-1">
             <div className="bg-white shadow-sm rounded-lg overflow-hidden">
-              <div className="p-6 border-b border-gray-200">
+              <div className="p-4 border-b border-gray-600">
                 <h2 className="text-2xl font-bold text-gray-900">
                   {activeCategory.charAt(0).toUpperCase() + activeCategory.slice(1)} Questions
                 </h2>
               </div>
-              <div className="divide-y divide-gray-200">
+              <div className="divide-y divide-gray-600 ">
                 {faqData[activeCategory].map((item) => (
-                  <div key={item.id} className="p-6">
+                  <div key={item.id} className="p-3">
                     <button
                       onClick={() => toggleQuestion(item.id)}
                       className="flex justify-between items-center w-full text-left"
                     >
                       <h3 className="text-lg font-medium text-gray-900">{item.question}</h3>
                       <svg
-                        className={`h-5 w-5 text-gray-500 transform transition-transform ${
+                        className={`h-4 w-4 text-gray-500 transform transition-transform ${
                           openQuestion === item.id ? 'rotate-180' : ''
                         }`}
                         viewBox="0 0 20 20"
@@ -224,7 +343,7 @@ const HelpPage = () => {
                 <div className="flex-shrink-0">
                   <a
                     href="/contactus"
-                    className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                    className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 no-underline" 
                   >
                     Contact Support
                   </a>

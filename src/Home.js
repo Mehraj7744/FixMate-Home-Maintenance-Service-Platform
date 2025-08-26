@@ -2,7 +2,6 @@
 import React from 'react';
 import HeroSection from './HeroSection';
 import RatingAndProcess from './Components/RatingAndProcess';
-import AddressForm from './Components/bookServiceAddress';
 
 
 
@@ -13,7 +12,7 @@ function Home() {
 
       <HeroSection />
       <RatingAndProcess />
-      <AddressForm />
+     
 
 
     </>
